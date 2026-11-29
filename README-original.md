@@ -1,238 +1,426 @@
-## Your Info:
+# STIWK2124 Web Engineering — Tutorial 12: Angular Resume Website
 
-Matric Number:  
-Name:
+## Student Information
 
-## Objective
+| Information | Details |
+|---|---|
+| Name | NUR ADLIN AUJI BINTI MOHAMMED ZULKARNAIN |
+| Matric Number | 298254 |
+| Course | STIWK2124 Web Engineering |
+| Tutorial | Tutorial 12 — Angular Website |
+| University | Universiti Utara Malaysia (UUM) |
 
-Convert the existing static HTML resume website into a single-page application (SPA) using Angular, and publish it using GitHub Pages.
+---
 
+## 1. Objective
 
-## Learning Outcomes
-By the end of this tutorial, students should be able to:
-1. Install and use Angular CLI to create a basic Angular project.
-1. Convert existing HTML pages (Home, Hobbies, Contact) into Angular components.
-1. Configure Angular routing to navigate between pages.
-1. Apply CSS styles using styles.css and/or component styles.
-1. Upload an Angular project to GitHub and deploy it to GitHub Pages.
+The objective of this tutorial is to convert an existing static HTML resume website into a Single-Page Application (SPA) using Angular and publish the completed application through GitHub Pages.
 
-## Prerequisites
-Before starting, make sure you already have:
-1. Completed previous Tutorial (static HTML resume website).
-2. A GitHub account and Git installed on your computer.
-3. Node.js and npm installed:
+This project builds upon the personal resume website developed in Tutorial 10, preserving its original design while introducing Angular components, TypeScript, and client-side routing.
+
+## 2. Learning Outcomes
+
+By completing this tutorial, students should be able to:
+
+1. Install and use Angular CLI to create an Angular application.
+2. Convert existing HTML pages into reusable Angular components.
+3. Configure Angular Router for navigation between pages.
+4. Apply global and component-specific CSS styles.
+5. Build an Angular application for production.
+6. Upload the project to GitHub and deploy it using GitHub Pages.
+
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Angular | Frontend application framework |
+| TypeScript | Component logic and application functionality |
+| HTML5 | Website structure and content |
+| CSS3 | Styling, layout, and responsive design |
+| JavaScript | Original website functionality migrated into Angular |
+| Angular Router | Client-side navigation |
+| Node.js | JavaScript runtime environment |
+| npm | Package management |
+| Angular CLI | Project generation, development, and production builds |
+| Git | Version control |
+| GitHub | Source code hosting |
+| GitHub Pages | Static website hosting |
+| IntelliJ IDEA | Development environment |
+
+## 4. Website Features
+
+### 4.1 Home Page
+
+The Home Page introduces the student and showcases academic and development projects.
+
+Features include:
+
+- Personal introduction and profile image.
+- Academic background and technical skills.
+- Project portfolio featuring KerisKit and NDPP.
+- Interactive project carousel.
+- Responsive website layout.
+- Navigation to other pages.
+
+### 4.2 Hobbies Page
+
+The Hobbies Page presents personal interests through a modern bento-grid layout.
+
+Features include:
+
+- Gaming.
+- Entertainment.
+- Music.
+- Creativity.
+- Technology.
+- Personal growth.
+- Interactive hover effects.
+- Responsive card layout.
+
+### 4.3 Contact Page
+
+The Contact Page provides contact information and professional resources.
+
+Features include:
+
+- Contact information.
+- Links to professional profiles.
+- Development tools and software.
+- Downloadable PDF resume.
+- Responsive layout.
+
+## 5. Angular Project Structure
+
+```text
+web-engineering-tutorial-12-angular-website-edwolfhard/
+│
+├── public/
+│   ├── ADLIN AUJI.png
+│   ├── Adlin_Zulkarnain_Resume.pdf
+│   └── favicon.ico
+│
+├── screenshots/
+│   ├── home.png
+│   ├── hobbies.png
+│   └── contact.png
+│
+├── src/
+│   ├── app/
+│   │   ├── pages/
+│   │   │   ├── home/
+│   │   │   │   ├── home.html
+│   │   │   │   ├── home.css
+│   │   │   │   └── home.ts
+│   │   │   │
+│   │   │   ├── hobbies/
+│   │   │   │   ├── hobbies.html
+│   │   │   │   ├── hobbies.css
+│   │   │   │   └── hobbies.ts
+│   │   │   │
+│   │   │   └── contact/
+│   │   │       ├── contact.html
+│   │   │       ├── contact.css
+│   │   │       └── contact.ts
+│   │   │
+│   │   ├── app.html
+│   │   ├── app.css
+│   │   ├── app.ts
+│   │   ├── app.routes.ts
+│   │   └── app.config.ts
+│   │
+│   ├── index.html
+│   ├── main.ts
+│   └── styles.css
+│
+├── angular.json
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── README.md
 ```
-node -v
-npm -v
-```
-4. VS Code or WebStorm
 
-## PART A: Create a New Angular Project
-### 1. Install Angular CLI (if not installed):
-```
+*Note: The screenshots folder contains images captured from the completed Angular application.*
+
+## 6. Implementation
+
+### Part A: Create the Angular Project
+
+**Step 1: Install Angular CLI**
+
+```bash
 npm install -g @angular/cli
 ```
 
-### 2. Create a new Angular project (you can choose your own name):
-```
-ng new my-resume-angular
-```
-When asked:
-- Add Angular routing? → Yes
-- Stylesheet format? → CSS
-  
-### 3. Go into the project folder:
-```
-cd my-resume-angular
+**Step 2: Create the Angular project**
+
+The Angular application was created inside the existing GitHub Classroom repository.
+
+```bash
+ng new angular-resume --routing --style=css --directory . --skip-git
 ```
 
-### 4. Test the project:
-```
+Angular routing was enabled, and CSS was selected as the stylesheet format.
+
+**Step 3: Run the application**
+
+```bash
 ng serve --open
 ```
-Your app should open at `http://localhost:4200/`
 
-## Part B: Create Pages as Angular Components
-You must have three pages: Home, Hobbies, Contact. Each page will be one Angular component.
+The development server normally runs at:
 
-### 1. Generate components:
-```
+`http://localhost:4200/`
+
+### Part B: Create Angular Components
+
+Three Angular components were generated:
+
+```bash
 ng g c pages/home
 ng g c pages/hobbies
 ng g c pages/contact
 ```
 
-### 2. Open your old static project from your previous Tutorial and:
-- Copy the Home page HTML into src/app/pages/home/home.html.
-- Copy the Hobbies content into src/app/pages/hobbies/hobbies.html.
-- Copy the Contact content into src/app/pages/contact/contact.html.
+The HTML content from Tutorial 10 was migrated into the corresponding Angular components.
 
-## Part C: Set Up Routing and Navigation
-### 1. Open `src/app/app.routes.ts` and define your routes:
-```ts
+The original website structure, content, and design were preserved.
+
+### Part C: Configure Angular Routing
+
+Angular routing was configured in `src/app/app.routes.ts`.
+
+```typescript
 import { Routes } from '@angular/router';
-import {Home} from './pages/home/home';
-import {Hobbies} from './pages/hobbies/hobbies';
-import {Contact} from './pages/contact/contact';
+import { Home } from './pages/home/home';
+import { Hobbies } from './pages/hobbies/hobbies';
+import { Contact } from './pages/contact/contact';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'hobbies', component: Hobbies },
   { path: 'contact', component: Contact },
-  { path: '**', redirectTo: '' } // unknown path → Home
+  { path: '**', redirectTo: '' }
 ];
 ```
 
-### 2. Update `src/app/app.ts`
-```ts
-import { Component, signal } from '@angular/core';
-import {RouterLink, RouterOutlet} from '@angular/router';
+Navigation is handled using Angular Router rather than loading separate HTML documents.
 
-@Component({
-  selector: 'app-root',
-  imports: [RouterOutlet, RouterLink],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
-})
-export class App {
-  protected readonly title = signal('my-resume-angular');
-}
-```
+### Part D: Apply CSS Styling
 
-### 3. Open `src/app/app.html` and create a simple menu:
-```html
-<nav>
-  <a routerLink="">Home</a> |
-  <a routerLink="hobbies">Hobbies</a> |
-  <a routerLink="contact">Contact</a>
-</nav>
-<hr>
+The original `style.css` from Tutorial 10 was reused as the Angular global stylesheet.
 
-<router-outlet></router-outlet>
-```
+Additional styles were transferred into component-specific CSS files.
 
-### 3. Test again:
-```
-ng serve --open
-```
-Click the links to make sure you can navigate between Home, Hobbies, and Contact.
+| File | Purpose |
+|---|---|
+| `src/styles.css` | Global website styling |
+| `home.css` | Home component styling |
+| `hobbies.css` | Hobbies component styling |
+| `contact.css` | Contact component styling |
 
+The original Hobbies and Contact page styles were extracted from their HTML `<style>` elements and transferred into Angular component stylesheets.
 
-## Part D: Styling with CSS
-### 1. You can put common styles in src/styles.css (global styles).
-### 2. You can also style each page using the component CSS files:
-- home.css
-- hobbies.css
-- contact.css
+This preserved the original website appearance.
 
-### 3. Reuse styles from your old style.css:
-   - Copy relevant rules into styles.css or split them into component CSS files.
-  
+### Part E: GitHub Version Control
 
-## Part E: Upload Angular Project to GitHub
-1. On GitHub, create a new empty repository, for example: `my-resume-angular`
-2. In your Angular project folder (my-resume-angular), run:
-```
-git init
+The existing GitHub Classroom repository was used for version control. A separate public repository (`portfolio` remote) hosts the GitHub Pages deployment.
+
+Commands:
+
+```bash
+git status
 git add .
-git commit -m "Initial Angular resume site"
-git branch -M main
-git remote add origin https://github.com/<yourusername>/my-resume-angular.git
-git push -u origin main
+git commit -m "Complete Tutorial 12 Angular resume website"
+git push origin main
 ```
-Important: Replace `<yourusername>` with your actual GitHub username.
 
+The project source code is maintained on the `main` branch. The public repository was also updated using `git push portfolio main`.
 
-## Part F: Build & Deploy to GitHub Pages
-### Step 1: Build the Angular App
+### Part F: Build and Deploy to GitHub Pages
 
-1. In the project folder, run:
+**Step 1: Build the Angular application**
+
+```bash
+ng build --configuration production --base-href "/adlin-angular-portfolio/"
 ```
-ng build --configuration=production --base-href "https://<yourusername>.github.io/my-resume-angular/"
-```
-- Replace <yourusername> with your GitHub username.
-- After build, the output will be in `dist/my-resume-angular/` (or `dist/my-resume-angular/browser` depending on Angular version).
 
-### Step 2: Deploy Using angular-cli-ghpages (Simple Method)
-1. Install the deploy tool:
-```
+The production build completed successfully without errors or warnings.
+
+**Step 2: Install the deployment tool**
+
+```bash
 npm install -g angular-cli-ghpages
 ```
 
-2. Deploy to GitHub Pages (if your build output folder is `dist/my-resume-angular/browser`):
-```
-npx angular-cli-ghpages --dir=dist/my-resume-angular/browser
-```
+**Step 3: Deploy the production build**
 
-or (if output folder is `dist/my-resume-angular`):
-```
-npx angular-cli-ghpages --dir=dist/my-resume-angular
-```
+The deployment directory must match the actual Angular build output.
 
-3. This command will:
-   - Create a gh-pages branch,
-   - Push the built files there.
-###### Output example:
+For an Angular build containing a `browser` directory:
+
 ```bash
-404.html file created
-.nojekyll file created
-🚀 Uploading via git, please wait...
-Cloning https://github.com/zhamri/my-resume-angular.git into /Users/zhamri/ZhamriProjects/AngularProjects/my-resume-angular/node_modules/.cache/gh-pages/https!github.com!zhamri!my-resume-angular.git
-Cleaning
-Fetching origin
-Checking out origin/gh-pages 
-Removing files
-Copying files
-Adding all
-Committing
-Pushing
-Username for 'https://github.com': zhamri
-Password for 'https://zhamri@github.com': <paste your token>
-🌟 Successfully published via angular-cli-ghpages! Have a nice day!
-```  
-
-
-### Step 3: Enable GitHub Pages
-1. Go to your repo on GitHub → Settings → Pages.
-2. Under Source, choose `Deploy from a branch`.
-3. Select:
-   - Branch: gh-pages
-   - Folder: / (root)
-
-4. Click Save.  
-After a short while, your site will be available at:
+npx angular-cli-ghpages --dir=dist/angular-resume/browser --remote=portfolio
 ```
-https://<yourusername>.github.io/my-resume-angular/
+
+**Step 4: Configure GitHub Pages**
+
+1. Open the GitHub repository.
+2. Navigate to Settings → Pages.
+3. Select Deploy from a branch.
+4. Select the `gh-pages` branch.
+5. Select `/ (root)`.
+6. Save the configuration.
+
+*Deployment status: Published on GitHub Pages.*
+
+## 7. Website Screenshots
+
+### Home Page
+
+![Angular Home Page](screenshots/home.png)
+
+### Hobbies Page
+
+![Angular Hobbies Page](screenshots/hobbies.png)
+
+### Contact Page
+
+![Angular Contact Page](screenshots/contact.png)
+
+## 8. How to Run the Project Locally
+
+**Step 1: Clone the repository**
+
+```bash
+git clone https://github.com/STIWK2124B-A261/web-engineering-tutorial-12-angular-website-edwolfhard.git
 ```
-5. Example: https://zhamri.github.io/my-resume-angular/
 
+**Step 2: Navigate to the project directory**
 
-## Submission
+```bash
+cd web-engineering-tutorial-12-angular-website-edwolfhard
+```
 
-1. Add your Matric Number and Name.
-2. Add your GitHub Repository Link for your Angular project
-   ```
-   - Example: https://github.com/<yourusername>/my-resume-angular
-   ```
-3. Add your Live Angular Resume URL (GitHub Pages)
-   ```
-   - Example: https://<yourusername>.github.io/my-resume-angular/
-   ```
-4. Write the mistake in the git or GitHub instructions.
-5. At least five (5) YouTube tutorials you watched to help you complete this task (Angular basics, Angular routing, GitHub Pages deployment, etc.).
+**Step 3: Install dependencies**
 
-## What is the mistake?
+```bash
+npm install
+```
 
-## GitHub Repository Link
+**Step 4: Start the development server**
 
-## Live HTML Resume URL (GitHub Pages) - from previous tutorial
+```bash
+ng serve --open
+```
 
-## Live Angular Resume URL (GitHub Pages)
+**Step 5: Open the application**
 
-## Link of YouTube References (at least five references)
+The application will normally be available at:
 
+`http://localhost:4200/`
 
+## 9. Mistakes Identified in the Tutorial Instructions
 
+### Mistake 1: Git Repository Initialization
 
+**Original instruction:**
 
+Part E instructs students to create a new GitHub repository and execute:
 
+```bash
+git init
+git remote add origin <repository-url>
+```
+
+**Issue:**
+
+The GitHub Classroom repository had already been cloned and contained an existing Git configuration.
+
+Running `git init` or adding the `origin` remote again was unnecessary.
+
+**Correction:**
+
+Use the existing GitHub Classroom repository and its configured remote.
+
+```bash
+git remote -v
+git add .
+git commit -m "Complete Tutorial 12 Angular resume website"
+git push origin main
+```
+
+### Mistake 2: Angular Base Href Configuration
+
+**Original instruction:**
+
+```bash
+ng build --configuration=production --base-href "https://<yourusername>.github.io/my-resume-angular/"
+```
+
+**Issue:**
+
+The example uses a sample repository name that does not match the actual project. A repository-relative path is clearer for this deployment.
+
+**Correction:**
+
+Use the correct repository-relative deployment path:
+
+```bash
+ng build --configuration production --base-href "/adlin-angular-portfolio/"
+```
+
+This ensures that the Angular application loads its assets from the correct GitHub Pages subdirectory.
+
+## 10. Submission Links
+
+### GitHub Repository Link
+
+[Angular Resume Website — GitHub Repository](https://github.com/STIWK2124B-A261/web-engineering-tutorial-12-angular-website-edwolfhard)
+
+### Public Angular Source Repository
+
+[Adlin Angular Portfolio](https://github.com/Edwolfhard/adlin-angular-portfolio)
+
+### Live HTML Resume URL — Previous Tutorial
+
+[HTML Resume Website](https://edwolfhard.github.io/adlin-portfolio/)
+
+### Live Angular Resume URL — GitHub Pages
+
+[Live Angular Resume Website](https://edwolfhard.github.io/adlin-angular-portfolio/)
+
+## 11. YouTube References
+
+**To complete:** Add at least five actual YouTube tutorials you watched during development. Do not submit placeholder references as completed citations.
+
+Recommended topics:
+
+1. Angular CLI installation and project setup.
+2. Angular components and templates.
+3. Angular routing and navigation.
+4. Angular CSS styling and responsive layouts.
+5. Deploying Angular applications to GitHub Pages.
+
+**References (pending verification):**
+
+1. [Video title, channel, URL — add after watching]
+2. [Video title, channel, URL — add after watching]
+3. [Video title, channel, URL — add after watching]
+4. [Video title, channel, URL — add after watching]
+5. [Video title, channel, URL — add after watching]
+
+## 12. Conclusion
+
+Tutorial 12 successfully demonstrates the conversion of a static HTML resume website into an Angular Single-Page Application.
+
+The completed application includes three Angular components: Home, Hobbies, and Contact. Angular Router enables navigation between pages, while global and component-specific CSS preserve the original design from Tutorial 10.
+
+The project also demonstrates the use of Git for version control and Angular CLI for production builds.
+
+---
+
+**Prepared by:** NUR ADLIN AUJI BINTI MOHAMMED ZULKARNAIN  
+**Matric Number:** 298254  
+**Course:** STIWK2124 Web Engineering  
+**University:** Universiti Utara Malaysia
