@@ -1,0 +1,81 @@
+<!-- NAVIGATION -->
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+
+    <a routerLink="/" class="logo">
+      Adlin <span>Zulkarnain</span>
+    </a>
+
+    <div class="nav-links">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+
+      <a routerLink="/hobbies" routerLinkActive="active">
+        Hobbies
+      </a>
+
+      <a routerLink="/contact" routerLinkActive="active">
+        Contact
+      </a>
+    </div>
+
+    <a routerLink="/contact" class="nav-button">
+      Let's Connect ↗
+    </a>
+
+  </nav>
+</header>
+
+<!-- ANGULAR PAGE CONTENT -->
+<router-outlet></router-outlet>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+  <div class="container footer-inner">
+
+    <div class="footer-brand">
+      <a routerLink="/" class="logo">
+        adlin<span>.</span>
+      </a>
+
+      <p>
+        Built with curiosity, creativity and code.
+      </p>
+    </div>
+
+    <div class="footer-links">
+
+      <a routerLink="/">Home</a>
+
+      <a routerLink="/hobbies">Hobbies</a>
+
+      <a routerLink="/contact">Contact</a>
+
+      <a
+        href="https://github.com/Edwolfhard"
+        target="_blank"
+        rel="noopener noreferrer">
+        GitHub
+      </a>
+
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+
+    <p>
+      © 2026 Nur Adlin Auji. All rights reserved.
+    </p>
+
+    <p>
+      Made with Angular, HTML, CSS & TypeScript.
+    </p>
+
+  </div>
+
+</footer>
