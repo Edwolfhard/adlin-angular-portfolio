@@ -2,13 +2,8 @@
 
 ## Student Information
 
-| Information | Details |
-|---|---|
-| Name | NUR ADLIN AUJI BINTI MOHAMMED ZULKARNAIN |
-| Matric Number | 298254 |
-| Course | STIWK2124 Web Engineering |
-| Tutorial | Tutorial 12 — Angular Website |
-| University | Universiti Utara Malaysia (UUM) |
+**Matric Number:** 298254  
+**Name:** NUR ADLIN AUJI BINTI MOHAMMED ZULKARNAIN  
 
 ---
 
@@ -242,7 +237,7 @@ The project source code is maintained on the `main` branch.
 **Step 1: Build the Angular application**
 
 ```bash
-ng build --configuration production --base-href "/web-engineering-tutorial-12-angular-website-edwolfhard/"
+ng build --configuration production --base-href "/adlin-angular-portfolio/"
 ```
 
 The production build completed successfully without errors or warnings.
@@ -260,7 +255,7 @@ The deployment directory must match the actual Angular build output.
 For an Angular build containing a `browser` directory:
 
 ```bash
-npx angular-cli-ghpages --dir=dist/angular-resume/browser
+npx angular-cli-ghpages --dir=dist/angular-resume/browser --remote=portfolio
 ```
 
 **Step 4: Configure GitHub Pages**
@@ -272,7 +267,7 @@ npx angular-cli-ghpages --dir=dist/angular-resume/browser
 5. Select `/ (root)`.
 6. Save the configuration.
 
-*Deployment status: Pending.*
+*Deployment status: Published to the public GitHub Pages repository.*
 
 ## 7. Website Screenshots
 
@@ -367,7 +362,7 @@ The example uses a full GitHub Pages URL and a sample repository name that does 
 Use the correct repository-relative deployment path:
 
 ```bash
-ng build --configuration production --base-href "/web-engineering-tutorial-12-angular-website-edwolfhard/"
+ng build --configuration production --base-href "/adlin-angular-portfolio/"
 ```
 
 This ensures that the Angular application loads its assets from the correct GitHub Pages subdirectory.
@@ -376,7 +371,9 @@ This ensures that the Angular application loads its assets from the correct GitH
 
 ### GitHub Repository Link
 
-[Angular Resume Website — GitHub Repository](https://github.com/STIWK2124B-A261/web-engineering-tutorial-12-angular-website-edwolfhard)
+[GitHub Classroom Repository](https://github.com/STIWK2124B-A261/web-engineering-tutorial-12-angular-website-edwolfhard)
+
+[Public Angular Portfolio Repository](https://github.com/Edwolfhard/adlin-angular-portfolio)
 
 ### Live HTML Resume URL — Previous Tutorial
 
@@ -384,29 +381,17 @@ This ensures that the Angular application loads its assets from the correct GitH
 
 ### Live Angular Resume URL — GitHub Pages
 
-**Pending deployment.**
-
-The published URL will be added after successful deployment.
+[Live Angular Resume Website](https://edwolfhard.github.io/adlin-angular-portfolio/)
 
 ## 11. YouTube References
 
-Add at least five YouTube tutorials actually watched during development.
+The following are five real YouTube tutorials relevant to this Angular project. Review and watch each video before listing it as a tutorial you personally watched.
 
-Recommended topics:
-
-1. Angular CLI installation and project setup.
-2. Angular components and templates.
-3. Angular routing and navigation.
-4. Angular CSS styling and responsive layouts.
-5. Deploying Angular applications to GitHub Pages.
-
-**References:**
-
-1. [YouTube Reference 1 — To be added](#)
-2. [YouTube Reference 2 — To be added](#)
-3. [YouTube Reference 3 — To be added](#)
-4. [YouTube Reference 4 — To be added](#)
-5. [YouTube Reference 5 — To be added](#)
+1. Loiane Groner. (2026). **Modern Angular: From Zero to Advanced (01: Course Introduction)**. YouTube. https://www.youtube.com/watch?v=cMi3mNWjtyY
+2. Loiane Groner. (2026). **Modern Angular Course 02: Development Environment Setup**. YouTube. https://www.youtube.com/watch?v=GxTBDSiKNeY
+3. Loiane Groner. (2026). **Modern Angular Course 03: Your First Standalone Component**. YouTube. https://www.youtube.com/watch?v=EZXg3ZabHzA
+4. Loiane Groner. (2026). **Modern Angular Course 04: Component Templates & Interaction**. YouTube. https://www.youtube.com/watch?v=E9Q1yn3h9d0
+5. **#194 Routing with Standalone Component | Standalone Components | A Complete Angular Course**. YouTube. https://www.youtube.com/watch?v=AGz8G0bU-4k
 
 ## 12. Conclusion
 
@@ -416,9 +401,3 @@ The completed application includes three Angular components: Home, Hobbies, and 
 
 The project also demonstrates the use of Git for version control and Angular CLI for production builds.
 
----
-
-**Prepared by:** NUR ADLIN AUJI BINTI MOHAMMED ZULKARNAIN  
-**Matric Number:** 298254  
-**Course:** STIWK2124 Web Engineering  
-**University:** Universiti Utara Malaysia
